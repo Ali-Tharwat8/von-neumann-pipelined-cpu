@@ -22,8 +22,5 @@ Thumbs.db
 run.do
 
 # Ignore all inside scripts folder except the assembler.py file itself
-/scripts/program.asm
-/scripts/out.mem
-/scripts/reg.mem
 /scripts/ProgramDraft.asm
 Test Cases.txt
