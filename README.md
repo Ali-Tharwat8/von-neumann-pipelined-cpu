@@ -151,7 +151,7 @@ This CPU design was developed by:
 
 - **Abdelrahman Jalal** - https://github.com/abdulrhman-dev
 - **Ali Tharwat** - https://github.com/Ali-Tharwat8
-- **Abdullah Tarek** - https://github.com/Abdallah-Tarek-prog
+- **Abdallah Tarek** - https://github.com/Abdallah-Tarek-prog
 - **Ahmed Maged** - https://github.com/AhmedMaged239
   
 
