@@ -1,0 +1,29 @@
+# ModelSim / QuestaSim generated files
+work/
+transcript
+*.wlf
+*.vstf
+*.mpf
+*.mti
+*.bak
+_info/
+vsim.wlf
+*.ucdb
+
+Test Case.txt
+
+# VS Code local settings
+.vscode/
+
+# OS generated junk
+.DS_Store
+Thumbs.db
+# do file
+run.do
+
+# Ignore all inside scripts folder except the assembler.py file itself
+/scripts/program.asm
+/scripts/out.mem
+/scripts/reg.mem
+/scripts/ProgramDraft.asm
+Test Cases.txt
