@@ -115,6 +115,34 @@ Outputs:
   - out_port: 32-bit output data port
 ```
 
+## Custom Assembler
+
+The project includes a Python-based assembler that converts assembly code to machine code compatible with our CPU architecture.
+
+**Features:**
+- Supports all 32 instruction opcodes
+- Label-based addressing for jumps and branches
+- Hexadecimal immediate value support
+- Memory organization directives (`.org`, `.start`, `.hw_int`, `.int0`, `.int1`)
+- Generates ModelSim-compatible memory initialization files
+
+**Usage:**
+```bash
+python assembler.py input.asm output.mem
+```
+
+**Example Assembly Code:**
+```assembly
+.start 0004
+    ldm r1, 0005
+    ldm r2, 0003
+    add r3, r1, r2
+    out r3
+    hlt
+```
+
+The assembler automatically resolves labels, handles immediate values, and formats output for direct loading into simulation memory.
+
 ## Design Highlights
 
 - **Von Neumann Architecture**: Single unified memory space simplifies memory management
@@ -143,7 +171,6 @@ Test scenarios should cover:
 - Hardware interrupts during various pipeline states
 - Stack operations and nested calls
 - Memory access conflicts
-- Edge cases with swap instructions
 
 ## Contributors
 
