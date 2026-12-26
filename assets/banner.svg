@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="164" viewBox="0 0 1000 164" role="img" aria-label="5-STAGE PIPELINED RISC CPU">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090F1E"/>
+      <stop offset="50%" stop-color="#111C38"/>
+      <stop offset="100%" stop-color="#090F1E"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#F59E0B"/>
+      <stop offset="70%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="164" rx="16" fill="url(#bg)"/>
+  <rect width="1000" height="164" rx="16" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="998.5" height="162.5" rx="16" fill="none" stroke="#243554" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1000" height="4" rx="2" fill="url(#bar)"/>
+  <path d="M 0 132 Q 250 112 500 132 T 1000 132 L 1000 164 L 0 164 Z" fill="#F59E0B" opacity="0.06"/>
+  <text x="500" y="76" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="2.5" fill="#F8FAFC" text-anchor="middle">5-STAGE PIPELINED RISC CPU</text>
+  <line x1="220" y1="94" x2="780" y2="94" stroke="url(#accent)" stroke-width="2"/>
+  <text x="500" y="124" font-family="JetBrains Mono, Courier New, monospace" font-size="13.5" font-weight="600" fill="#F59E0B" text-anchor="middle">32-Bit Von Neumann Processor in VHDL · Forwarding, Decode SP &amp; 28-Inst Assembler</text>
+</svg>

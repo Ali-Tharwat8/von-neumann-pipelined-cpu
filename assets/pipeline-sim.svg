@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-label="5-Stage Pipelined Von Neumann RISC Processor Forwarding and Hazard Simulation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="50%" stop-color="#111B33"/>
+      <stop offset="100%" stop-color="#0A1020"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <style>
+      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #F8FAFC; letter-spacing: 0.5px; }
+      .sub { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; fill: #F59E0B; letter-spacing: 0.9px; }
+      .lbl { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; fill: #F1F5F9; font-weight: 700; }
+      .muted { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 9.5px; fill: #94A3B8; }
+      .inst { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; font-weight: 700; text-anchor: middle; }
+      .stage { fill: #0E1830; stroke: #2B426B; stroke-width: 1.4; rx: 10; }
+      .preg { fill: #172554; stroke: #38BDF8; stroke-width: 1.4; rx: 5; }
+      @keyframes dashFlow { to { stroke-dashoffset: -36; } }
+      @keyframes stagePulse {
+        0%, 100% { stroke: #2B426B; }
+        50% { stroke: #38BDF8; }
+      }
+      @keyframes fwdGlow {
+        0%, 100% { stroke-opacity: 0.35; stroke-width: 2; }
+        50% { stroke-opacity: 1; stroke-width: 3; }
+      }
+      .bus { stroke: #38BDF8; stroke-width: 2; stroke-dasharray: 6 6; animation: dashFlow 1.2s linear infinite; fill: none; }
+      .fwd-arc { stroke: #34D399; stroke-width: 2.5; stroke-dasharray: 7 5; animation: dashFlow 1s linear infinite, fwdGlow 2s ease-in-out infinite; fill: none; }
+      .hzd-arc { stroke: #F59E0B; stroke-width: 2; stroke-dasharray: 5 5; animation: dashFlow 1.4s linear infinite; fill: none; }
+      .s1 { animation: stagePulse 3s ease-in-out infinite 0s; }
+      .s2 { animation: stagePulse 3s ease-in-out infinite 0.5s; }
+      .s3 { animation: stagePulse 3s ease-in-out infinite 1.0s; }
+      .s4 { animation: stagePulse 3s ease-in-out infinite 1.5s; }
+      .s5 { animation: stagePulse 3s ease-in-out infinite 2.0s; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="420" rx="16" fill="url(#bg)"/>
+  <rect width="1000" height="420" rx="16" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="998.5" height="418.5" rx="16" fill="none" stroke="#243554" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="960" height="44" rx="10" fill="#0D1528" stroke="#1E3050"/>
+  <circle cx="40" cy="38" r="5" fill="#F59E0B">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="54" y="36" class="title">5-STAGE PIPELINED VON NEUMANN RISC PROCESSOR (VHDL)</text>
+  <text x="54" y="51" class="sub">32-BIT DATAPATH · EX/MEM/WB FORWARDING · HAZARD STALL &amp; EARLY BRANCH FLUSH · 4 IRQ VECTORS</text>
+  <rect x="822" y="25" width="144" height="26" rx="6" fill="#2A1D08" stroke="#F59E0B"/>
+  <text x="894" y="42" class="lbl" text-anchor="middle" fill="#FCD34D">CLK: PIPELINE RUN</text>
+
+  <!-- Forwarding Bypass Arcs (drawn behind pill badge) -->
+  <path d="M 804 108 C 804 60, 480 60, 480 108" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 5" fill="none" opacity="0.65">
+    <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 622 108 C 622 72, 502 72, 502 108" class="fwd-arc"/>
+  <rect x="515" y="68" width="96" height="22" rx="5" fill="#064E3B" stroke="#34D399"/>
+  <text x="563" y="83" class="muted" text-anchor="middle" fill="#A7F3D0">EX→EX BYPASS</text>
+
+  <!-- 5 Pipeline Stages + 4 Pipeline Registers -->
+  <!-- Stage 1: IF -->
+  <rect x="24" y="108" width="146" height="148" class="stage s1"/>
+  <text x="97" y="128" class="lbl" text-anchor="middle" fill="#38BDF8">1. IF (FETCH)</text>
+  <rect x="36" y="138" width="122" height="30" rx="6" fill="#132242" stroke="#38BDF8"/>
+  <text x="97" y="157" class="muted" text-anchor="middle" fill="#E2E8F0">PC.vhd (32-bit)</text>
+  <rect x="36" y="176" width="122" height="36" rx="6" fill="#162138" stroke="#818CF8"/>
+  <text x="97" y="192" class="muted" text-anchor="middle" fill="#E2E8F0">Memory.vhd</text>
+  <text x="97" y="205" class="muted" text-anchor="middle">256K Unified</text>
+  <rect x="36" y="220" width="122" height="24" rx="5" fill="#1E293B"/>
+  <text x="97" y="235" class="inst" fill="#38BDF8">JZ LOOP</text>
+
+  <!-- IF/ID Reg -->
+  <rect x="180" y="116" width="26" height="132" class="preg"/>
+  <text x="193" y="185" class="muted" text-anchor="middle" fill="#7DD3FC" transform="rotate(-90 193 185)">IF / ID</text>
+
+  <!-- Stage 2: ID -->
+  <rect x="216" y="108" width="146" height="148" class="stage s2"/>
+  <text x="289" y="128" class="lbl" text-anchor="middle" fill="#38BDF8">2. ID (DECODE)</text>
+  <rect x="228" y="138" width="122" height="32" rx="6" fill="#132242" stroke="#38BDF8"/>
+  <text x="289" y="158" class="muted" text-anchor="middle" fill="#E2E8F0">ControlUnit.vhd</text>
+  <rect x="228" y="178" width="122" height="34" rx="6" fill="#162138" stroke="#818CF8"/>
+  <text x="289" y="193" class="muted" text-anchor="middle" fill="#E2E8F0">RegisterFile</text>
+  <text x="289" y="206" class="muted" text-anchor="middle">8×32b (2R/1W)</text>
+  <rect x="228" y="220" width="122" height="24" rx="5" fill="#1E293B"/>
+  <text x="289" y="235" class="inst" fill="#A5B4FC">LDD R6,0(R4)</text>
+
+  <!-- ID/EX Reg -->
+  <rect x="372" y="116" width="26" height="132" class="preg"/>
+  <text x="385" y="185" class="muted" text-anchor="middle" fill="#7DD3FC" transform="rotate(-90 385 185)">ID / EX</text>
+
+  <!-- Stage 3: EX -->
+  <rect x="408" y="108" width="166" height="148" class="stage s3"/>
+  <text x="491" y="128" class="lbl" text-anchor="middle" fill="#34D399">3. EX (EXECUTE)</text>
+  <rect x="420" y="138" width="142" height="34" rx="6" fill="#0E2A2F" stroke="#34D399"/>
+  <text x="491" y="153" class="muted" text-anchor="middle" fill="#A7F3D0">ALU.vhd + ALU_Ctrl</text>
+  <text x="491" y="166" class="muted" text-anchor="middle">Bypass Mux (A/B)</text>
+  <rect x="420" y="178" width="142" height="34" rx="6" fill="#162138" stroke="#F59E0B"/>
+  <text x="491" y="193" class="muted" text-anchor="middle" fill="#FDE68A">FlagsRegister.vhd</text>
+  <text x="491" y="206" class="muted" text-anchor="middle">Z · N · C (IRQ Save)</text>
+  <rect x="420" y="220" width="142" height="24" rx="5" fill="#064E3B"/>
+  <text x="491" y="235" class="inst" fill="#34D399">SUB R4,R1,R5</text>
+
+  <!-- EX/MEM Reg -->
+  <rect x="584" y="116" width="26" height="132" class="preg"/>
+  <text x="597" y="185" class="muted" text-anchor="middle" fill="#7DD3FC" transform="rotate(-90 597 185)">EX / MEM</text>
+
+  <!-- Stage 4: MEM -->
+  <rect x="620" y="108" width="146" height="148" class="stage s4"/>
+  <text x="693" y="128" class="lbl" text-anchor="middle" fill="#818CF8">4. MEM / STACK</text>
+  <rect x="632" y="138" width="122" height="34" rx="6" fill="#162138" stroke="#818CF8"/>
+  <text x="693" y="153" class="muted" text-anchor="middle" fill="#E2E8F0">SP.vhd Stack</text>
+  <text x="693" y="166" class="muted" text-anchor="middle">PUSH/POP/CALL</text>
+  <rect x="632" y="178" width="122" height="34" rx="6" fill="#132242" stroke="#38BDF8"/>
+  <text x="693" y="193" class="muted" text-anchor="middle" fill="#E2E8F0">Data Access</text>
+  <text x="693" y="206" class="muted" text-anchor="middle">STD/LDD/INT</text>
+  <rect x="632" y="220" width="122" height="24" rx="5" fill="#1E293B"/>
+  <text x="693" y="235" class="inst" fill="#38BDF8">ADD R1,R2,R3</text>
+
+  <!-- MEM/WB Reg -->
+  <rect x="776" y="116" width="26" height="132" class="preg"/>
+  <text x="789" y="185" class="muted" text-anchor="middle" fill="#7DD3FC" transform="rotate(-90 789 185)">MEM / WB</text>
+
+  <!-- Stage 5: WB -->
+  <rect x="812" y="108" width="164" height="148" class="stage s5"/>
+  <text x="894" y="128" class="lbl" text-anchor="middle" fill="#34D399">5. WB (WRITEBACK)</text>
+  <rect x="824" y="138" width="140" height="34" rx="6" fill="#0E2A2F" stroke="#34D399"/>
+  <text x="894" y="153" class="muted" text-anchor="middle" fill="#A7F3D0">RF Write Port</text>
+  <text x="894" y="166" class="muted" text-anchor="middle">MemToReg Mux</text>
+  <rect x="824" y="178" width="140" height="34" rx="6" fill="#162138" stroke="#38BDF8"/>
+  <text x="894" y="193" class="muted" text-anchor="middle" fill="#E2E8F0">OutRegister.vhd</text>
+  <text x="894" y="206" class="muted" text-anchor="middle">out_port[31:0]</text>
+  <rect x="824" y="220" width="140" height="24" rx="5" fill="#1E293B"/>
+  <text x="894" y="235" class="inst" fill="#FCD34D">OUT R7</text>
+
+  <!-- Animated Instruction Packet flowing forward cleanly along dedicated bus rail -->
+  <line x1="97" y1="268" x2="894" y2="268" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="97" cy="268" r="4" fill="#38BDF8">
+    <animate attributeName="cx" values="97;289;491;693;894;894" keyTimes="0;0.22;0.45;0.68;0.90;1" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;1;0;0" keyTimes="0;0.06;0.84;0.90;0.95;1" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- LOWER CONTROL & HAZARD UNITS -->
+  <!-- Hazard & Flushing Unit -->
+  <rect x="24" y="280" width="460" height="72" rx="10" fill="#0D1528" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="40" y="301" class="lbl" fill="#F59E0B">HAZARD DETECTION &amp; FLUSHING UNIT</text>
+  <text x="40" y="318" class="muted">• Load-Use &amp; Von Neumann Structural Memory Conflict Stall</text>
+  <text x="40" y="334" class="muted">• Early ID Branch Resolution + Clean Pipeline Flush + Atomic SWAP</text>
+  <path d="M 289 280 L 289 256" class="hzd-arc"/>
+  <path d="M 97 280 L 97 256" class="hzd-arc"/>
+
+  <!-- Forwarding Units -->
+  <rect x="504" y="280" width="472" height="72" rx="10" fill="#0D1528" stroke="#34D399" stroke-width="1.2"/>
+  <text x="520" y="301" class="lbl" fill="#34D399">FORWARDING + STD/PUSH BYPASS + ASSEMBLER</text>
+  <text x="520" y="318" class="muted">• Forward unit.vhd (EX→EX, MEM→EX, WB→EX) eliminates RAW stalls</text>
+  <text x="520" y="334" class="muted">• STD/PUSH Forward Unit + Python Assembler (28 ISA Opcodes → .mem)</text>
+  <path d="M 693 280 L 693 256" class="bus"/>
+
+  <!-- Bottom Live Cycle Timing Strip -->
+  <rect x="24" y="366" width="952" height="38" rx="9" fill="#0D1528" stroke="#243554"/>
+  <text x="42" y="389" class="muted" fill="#CBD5E1">PIPELINE WAVE:</text>
+  <rect x="148" y="375" width="76" height="20" rx="4" fill="#132242" stroke="#38BDF8"/>
+  <text x="186" y="389" class="muted" text-anchor="middle" fill="#38BDF8">T1: IF</text>
+  <rect x="234" y="375" width="76" height="20" rx="4" fill="#132242" stroke="#38BDF8"/>
+  <text x="272" y="389" class="muted" text-anchor="middle" fill="#38BDF8">T2: ID</text>
+  <rect x="320" y="375" width="96" height="20" rx="4" fill="#064E3B" stroke="#34D399">
+    <animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="368" y="389" class="muted" text-anchor="middle" fill="#A7F3D0">T3: EX+FWD</text>
+  <rect x="426" y="375" width="84" height="20" rx="4" fill="#1E1B4B" stroke="#818CF8"/>
+  <text x="468" y="389" class="muted" text-anchor="middle" fill="#C7D2FE">T4: MEM</text>
+  <rect x="520" y="375" width="76" height="20" rx="4" fill="#0E2A2F" stroke="#34D399"/>
+  <text x="558" y="389" class="muted" text-anchor="middle" fill="#6EE7B7">T5: WB</text>
+  <text x="625" y="389" class="muted" fill="#FCD34D">Ideal CPI ≈ 1.0  |  ModelSim + Quartus Verified</text>
+</svg>
